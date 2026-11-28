@@ -118,3 +118,7 @@ insta.opt-level = 3
 
 [profile.release]
 lto = true
+
+# cacache 13.1.0 still requires memmap2 ^0.5.8 (RUSTSEC-2026-0186).
+[patch.crates-io]
+cacache = { git = "https://github.com/taladar/cacache-rs", branch = "fix-vulnerable-deps" }
